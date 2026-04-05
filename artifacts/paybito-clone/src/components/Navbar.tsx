@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, CreditCard, ArrowLeftRight, Coins, Users, Handshake, Globe, HeadphonesIcon, BarChart3, Building2, BookOpen, Link2 } from "lucide-react";
+import { Menu, X, ChevronDown, CreditCard, ArrowLeftRight, Coins, Users, Handshake, Globe, HeadphonesIcon, BarChart3, Building2, BookOpen, Link2, ChevronRight } from "lucide-react";
 
 const platformItems = {
   core: [
@@ -32,212 +32,236 @@ const whoWeServeItems = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [location] = useLocation();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+  }, [location]);
+
+  // Close on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("nav")) {
+        setMobileOpen(false);
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
   const handleMouseEnter = (key: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setActiveDropdown(key);
   };
-
   const handleMouseLeave = () => {
-    closeTimer.current = setTimeout(() => setActiveDropdown(null), 120);
+    closeTimer.current = setTimeout(() => setActiveDropdown(null), 150);
   };
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-gray-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[68px]">
+        <div className="flex items-center justify-between h-16 lg:h-[68px]">
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-9 h-9 rounded-[10px] bg-[#1652f0] flex items-center justify-center shadow-sm">
-              <span className="text-white font-bold text-base tracking-tight">P</span>
+            <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-[10px] bg-[#1652f0] flex items-center justify-center shadow-sm">
+              <span className="text-white font-bold text-sm">P</span>
             </div>
-            <span className="text-[1.15rem] font-semibold text-gray-900 tracking-tight">
+            <span className="text-[1rem] lg:text-[1.1rem] font-semibold text-gray-900 tracking-tight">
               PayBito<span className="text-[#1652f0]">Pro</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-0.5 ml-6">
+          <div className="hidden lg:flex items-center gap-0.5 ml-4 xl:ml-6">
 
             {/* Platform Mega Menu */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter("platform")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button className={`flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors ${activeDropdown === "platform" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+            <div className="relative" onMouseEnter={() => handleMouseEnter("platform")} onMouseLeave={handleMouseLeave}>
+              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] xl:text-[13.5px] font-medium rounded-lg transition-colors ${activeDropdown === "platform" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
                 Platform
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "platform" ? "rotate-180" : ""}`} />
               </button>
 
               {activeDropdown === "platform" && (
-                <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 grid grid-cols-3 gap-6"
-                  onMouseEnter={() => handleMouseEnter("platform")}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div>
-                    <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-3">Core Infrastructure</p>
-                    <div className="space-y-1">
-                      {platformItems.core.map(item => (
-                        <Link key={item.label} href={item.href} onClick={() => setActiveDropdown(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/60 group transition-colors">
-                          <div className="mt-0.5 w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 group-hover:bg-blue-100 transition-colors">
-                            <item.icon className="w-4 h-4 text-[#1652f0]" />
-                          </div>
-                          <div>
-                            <p className="text-[13px] font-semibold text-gray-900 leading-tight">{item.label}</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{item.sub}</p>
-                          </div>
-                        </Link>
-                      ))}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[660px] xl:w-[720px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-5 grid grid-cols-3 gap-5"
+                  onMouseEnter={() => handleMouseEnter("platform")} onMouseLeave={handleMouseLeave}>
+                  {[
+                    { label: "Core Infrastructure", items: platformItems.core, bg: "bg-blue-50", hover: "group-hover:bg-blue-100", icon: "text-[#1652f0]" },
+                    { label: "Growth & Distribution", items: platformItems.growth, bg: "bg-green-50", hover: "group-hover:bg-green-100", icon: "text-green-600" },
+                    { label: "Operations", items: platformItems.operations, bg: "bg-purple-50", hover: "group-hover:bg-purple-100", icon: "text-purple-600" },
+                  ].map((group) => (
+                    <div key={group.label}>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">{group.label}</p>
+                      <div className="space-y-1">
+                        {group.items.map((item) => (
+                          <Link key={item.label} href={item.href} onClick={() => setActiveDropdown(null)}
+                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50/60 group transition-colors">
+                            <div className={`mt-0.5 w-7 h-7 rounded-lg ${group.bg} flex items-center justify-center shrink-0 ${group.hover} transition-colors`}>
+                              <item.icon className={`w-3.5 h-3.5 ${group.icon}`} />
+                            </div>
+                            <div>
+                              <p className="text-[12.5px] font-semibold text-gray-900 leading-tight">{item.label}</p>
+                              <p className="text-[11px] text-gray-500 mt-0.5">{item.sub}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-3">Growth & Distribution</p>
-                    <div className="space-y-1">
-                      {platformItems.growth.map(item => (
-                        <Link key={item.label} href={item.href} onClick={() => setActiveDropdown(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/60 group transition-colors">
-                          <div className="mt-0.5 w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0 group-hover:bg-green-100 transition-colors">
-                            <item.icon className="w-4 h-4 text-green-600" />
-                          </div>
-                          <div>
-                            <p className="text-[13px] font-semibold text-gray-900 leading-tight">{item.label}</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{item.sub}</p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-3">Operations</p>
-                    <div className="space-y-1">
-                      {platformItems.operations.map(item => (
-                        <Link key={item.label} href={item.href} onClick={() => setActiveDropdown(null)}
-                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/60 group transition-colors">
-                          <div className="mt-0.5 w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center shrink-0 group-hover:bg-purple-100 transition-colors">
-                            <item.icon className="w-4 h-4 text-purple-600" />
-                          </div>
-                          <div>
-                            <p className="text-[13px] font-semibold text-gray-900 leading-tight">{item.label}</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{item.sub}</p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
+                  ))}
                 </div>
               )}
             </div>
 
             {/* Who We Serve */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter("serve")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button className={`flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors ${activeDropdown === "serve" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+            <div className="relative" onMouseEnter={() => handleMouseEnter("serve")} onMouseLeave={handleMouseLeave}>
+              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] xl:text-[13.5px] font-medium rounded-lg transition-colors ${activeDropdown === "serve" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
                 Who We Serve
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "serve" ? "rotate-180" : ""}`} />
               </button>
 
               {activeDropdown === "serve" && (
-                <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 p-3"
-                  onMouseEnter={() => handleMouseEnter("serve")}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  {whoWeServeItems.map(item => (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-68 bg-white rounded-2xl shadow-2xl border border-gray-100 p-3"
+                  onMouseEnter={() => handleMouseEnter("serve")} onMouseLeave={handleMouseLeave}>
+                  {whoWeServeItems.map((item) => (
                     <a key={item.label} href={item.href}
-                      className="block px-4 py-3 rounded-xl hover:bg-blue-50/60 transition-colors group">
+                      className="block px-3 py-2.5 rounded-xl hover:bg-blue-50/60 transition-colors group">
                       <p className="text-[13px] font-semibold text-gray-900 group-hover:text-[#1652f0] transition-colors">{item.label}</p>
-                      <p className="text-[11.5px] text-gray-500 mt-0.5">{item.sub}</p>
+                      <p className="text-[11px] text-gray-500 mt-0.5">{item.sub}</p>
                     </a>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Simple Links */}
             <a href="https://apps.paybito.com/" target="_blank" rel="noopener noreferrer"
-              className="px-3.5 py-2 text-[13.5px] font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors">
+              className="px-3 py-2 text-[13px] xl:text-[13.5px] font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors">
               App Store
             </a>
-
             <Link href="/markets"
-              className={`px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors ${location === "/markets" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              className={`px-3 py-2 text-[13px] xl:text-[13.5px] font-medium rounded-lg transition-colors ${location === "/markets" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               Markets
             </Link>
-
             <a href="/#pricing"
-              className="px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+              className="px-3 py-2 text-[13px] xl:text-[13.5px] font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors">
               Pricing
             </a>
-
             <Link href="/contact-us"
-              className={`px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors ${location === "/contact-us" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              className={`px-3 py-2 text-[13px] xl:text-[13.5px] font-medium rounded-lg transition-colors ${location === "/contact-us" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               Contact
             </Link>
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-2.5 ml-auto">
-            <a
-              href="https://myaccount.paybito.com/signin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-[13.5px] font-medium text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+          <div className="hidden lg:flex items-center gap-2 ml-auto">
+            <a href="https://myaccount.paybito.com/signin" target="_blank" rel="noopener noreferrer"
+              className="px-3.5 py-2 text-[13px] font-medium text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-50 transition-colors">
               Log In
             </a>
-            <a
-              href="https://myaccount.paybito.com/signup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-[13.5px] font-semibold bg-[#1652f0] text-white rounded-lg hover:bg-[#1244d6] transition-colors shadow-sm"
-            >
+            <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
+              className="px-4 py-2 text-[13px] font-semibold bg-[#1652f0] text-white rounded-lg hover:bg-[#1244d6] transition-colors shadow-sm">
               Get Started
             </a>
           </div>
 
           {/* Mobile Toggle */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-50 text-gray-700 ml-auto"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="lg:hidden flex items-center gap-2 ml-auto">
+            <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
+              className="px-3 py-1.5 text-[12px] font-semibold bg-[#1652f0] text-white rounded-lg">
+              Get Started
+            </a>
+            <button onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-2 rounded-lg hover:bg-gray-50 text-gray-700">
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-white overflow-y-auto max-h-[80vh]">
+        <div className="lg:hidden border-t border-gray-100 bg-white overflow-y-auto max-h-[85vh] shadow-xl">
           <div className="px-4 py-4 space-y-1">
-            <p className="px-3 py-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Core Infrastructure</p>
-            {platformItems.core.map(item => (
-              <Link key={item.label} href={item.href}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium text-gray-700 hover:text-[#1652f0] hover:bg-blue-50"
-                onClick={() => setMobileOpen(false)}>
-                <item.icon className="w-4 h-4 text-[#1652f0]" /> {item.label}
-              </Link>
+
+            {/* Platform */}
+            <button onClick={() => setMobileExpanded(mobileExpanded === "platform" ? null : "platform")}
+              className="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold text-gray-800 rounded-xl hover:bg-gray-50">
+              Platform
+              <ChevronRight className={`w-4 h-4 text-gray-400 transition-transform ${mobileExpanded === "platform" ? "rotate-90" : ""}`} />
+            </button>
+            {mobileExpanded === "platform" && (
+              <div className="ml-3 pl-3 border-l-2 border-blue-100 space-y-1 pb-2">
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 py-1">Core Infrastructure</p>
+                {platformItems.core.map((item) => (
+                  <Link key={item.label} href={item.href}
+                    className="flex items-center gap-3 px-2 py-2 text-[13px] text-gray-700 hover:text-[#1652f0] rounded-lg hover:bg-blue-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}>
+                    <item.icon className="w-4 h-4 text-[#1652f0]" /> {item.label}
+                  </Link>
+                ))}
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 py-1 mt-2">Growth & Distribution</p>
+                {platformItems.growth.map((item) => (
+                  <Link key={item.label} href={item.href}
+                    className="flex items-center gap-3 px-2 py-2 text-[13px] text-gray-700 hover:text-[#1652f0] rounded-lg hover:bg-blue-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}>
+                    <item.icon className="w-4 h-4 text-green-600" /> {item.label}
+                  </Link>
+                ))}
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 py-1 mt-2">Operations</p>
+                {platformItems.operations.map((item) => (
+                  <Link key={item.label} href={item.href}
+                    className="flex items-center gap-3 px-2 py-2 text-[13px] text-gray-700 hover:text-[#1652f0] rounded-lg hover:bg-blue-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}>
+                    <item.icon className="w-4 h-4 text-purple-600" /> {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* Who We Serve */}
+            <button onClick={() => setMobileExpanded(mobileExpanded === "serve" ? null : "serve")}
+              className="w-full flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold text-gray-800 rounded-xl hover:bg-gray-50">
+              Who We Serve
+              <ChevronRight className={`w-4 h-4 text-gray-400 transition-transform ${mobileExpanded === "serve" ? "rotate-90" : ""}`} />
+            </button>
+            {mobileExpanded === "serve" && (
+              <div className="ml-3 pl-3 border-l-2 border-blue-100 space-y-1 pb-2">
+                {whoWeServeItems.map((item) => (
+                  <a key={item.label} href={item.href}
+                    className="block px-2 py-2 text-[13px] text-gray-700 hover:text-[#1652f0] rounded-lg hover:bg-blue-50 transition-colors">
+                    <p className="font-medium">{item.label}</p>
+                    <p className="text-[11px] text-gray-500">{item.sub}</p>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Simple links */}
+            {[
+              { label: "App Store", href: "https://apps.paybito.com/", external: true },
+              { label: "Markets", href: "/markets" },
+              { label: "Pricing", href: "/#pricing" },
+              { label: "Contact", href: "/contact-us" },
+            ].map((link) => (
+              link.external ? (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer"
+                  className="block px-3 py-2.5 text-[13px] font-semibold text-gray-800 rounded-xl hover:bg-gray-50">
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.label} href={link.href}
+                  className="block px-3 py-2.5 text-[13px] font-semibold text-gray-800 rounded-xl hover:bg-gray-50"
+                  onClick={() => setMobileOpen(false)}>
+                  {link.label}
+                </Link>
+              )
             ))}
-            <p className="px-3 py-1.5 mt-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Growth</p>
-            {platformItems.growth.map(item => (
-              <Link key={item.label} href={item.href}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium text-gray-700 hover:text-[#1652f0] hover:bg-blue-50"
-                onClick={() => setMobileOpen(false)}>
-                <item.icon className="w-4 h-4 text-green-600" /> {item.label}
-              </Link>
-            ))}
-            <div className="pt-2 border-t border-gray-100 mt-2">
-              <Link href="/markets" className="block px-3 py-2.5 text-[13px] font-medium text-gray-700 hover:text-[#1652f0] rounded-xl hover:bg-blue-50" onClick={() => setMobileOpen(false)}>Markets</Link>
-              <Link href="/contact-us" className="block px-3 py-2.5 text-[13px] font-medium text-gray-700 hover:text-[#1652f0] rounded-xl hover:bg-blue-50" onClick={() => setMobileOpen(false)}>Contact</Link>
-            </div>
+
             <div className="pt-3 border-t border-gray-100 flex flex-col gap-2">
               <a href="https://myaccount.paybito.com/signin" target="_blank" rel="noopener noreferrer"
                 className="block px-4 py-2.5 text-[13px] font-medium text-center border border-gray-200 rounded-xl text-gray-700 hover:border-[#1652f0] hover:text-[#1652f0] transition-colors">
@@ -245,7 +269,7 @@ export default function Navbar() {
               </a>
               <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
                 className="block px-4 py-2.5 text-[13px] font-semibold text-center bg-[#1652f0] text-white rounded-xl hover:bg-[#1244d6] transition-colors">
-                Get Started
+                Get Started — Free
               </a>
             </div>
           </div>

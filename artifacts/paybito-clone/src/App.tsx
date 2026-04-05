@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CoinTicker from "@/components/CoinTicker";
 import HomePage from "@/pages/HomePage";
 import MarketsPage from "@/pages/MarketsPage";
 import ExchangePage from "@/pages/ExchangePage";
@@ -38,6 +39,7 @@ function Layout() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
+      <CoinTicker />
       <main className="flex-1">
         <Router />
       </main>

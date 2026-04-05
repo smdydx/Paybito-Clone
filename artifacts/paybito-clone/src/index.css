@@ -229,6 +229,19 @@
   background-color: rgba(22, 82, 240, 0.05);
 }
 
+/* Ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 35s linear infinite;
+  will-change: transform;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
