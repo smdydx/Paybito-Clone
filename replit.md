@@ -25,3 +25,28 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+### PayBito Clone (`artifacts/paybito-clone`)
+- **Type**: React + Vite
+- **Preview Path**: `/`
+- **Description**: Full clone of paybito.com with all major pages
+- **Pages**:
+  - `/` — Homepage (payment gateway hero, markets table, features)
+  - `/markets` — Cryptocurrency markets with prices and volumes
+  - `/exchange` — Exchange Affiliate program page
+  - `/white-label` — White Label Asset Management page
+  - `/white-label-cryptocurrency-exchange` — White Label Exchange page
+  - `/crypto-payment-gateway` — Crypto Payment Gateway product page
+  - `/about` — About PayBitoPro / Quarterly Futures Contract info
+  - `/contact-us` — Contact form
+  - `/view-exchange` — Interactive exchange order book UI
+
+### API Server (`artifacts/api-server`)
+- **Type**: Express API
+- **Preview Path**: `/api`
+
+### Canvas / Mockup Sandbox (`artifacts/mockup-sandbox`)
+- **Type**: Design sandbox
+- **Preview Path**: `/__mockup`
