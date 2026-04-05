@@ -173,6 +173,11 @@ export default function Navbar() {
               Markets
             </Link>
 
+            <a href="/#pricing"
+              className="px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+              Pricing
+            </a>
+
             <Link href="/contact-us"
               className={`px-3.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors ${location === "/contact-us" ? "text-[#1652f0] bg-blue-50/70" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               Contact
