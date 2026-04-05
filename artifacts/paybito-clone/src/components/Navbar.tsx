@@ -210,7 +210,7 @@ function NavSection({ label, items }: { label: string; items: { label: string; h
       <ul className="space-y-0.5">
         {items.map((item) => (
           <li key={item.label}>
-            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors leading-relaxed">
+            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors leading-relaxed">
               {item.label}
             </a>
           </li>
@@ -259,11 +259,11 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 mr-4">
-            <div className="w-8 h-8 rounded-lg bg-[#1652f0] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#e03b2b] flex items-center justify-center">
               <span className="text-white font-bold text-sm">P</span>
             </div>
             <span className="text-[1rem] font-bold text-gray-900 tracking-tight">
-              PayBito<span className="text-[#1652f0]">Pro</span>
+              PayBito<span className="text-[#e03b2b]">Pro</span>
             </span>
           </Link>
 
@@ -272,7 +272,7 @@ export default function Navbar() {
 
             {/* Payments Mega Menu */}
             <div className="relative" onMouseEnter={() => handleMouseEnter("payments")} onMouseLeave={handleMouseLeave}>
-              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "payments" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "payments" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
                 Payments
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "payments" ? "rotate-180" : ""}`} />
               </button>
@@ -288,8 +288,8 @@ export default function Navbar() {
                     {/* Get Started */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <ArrowRight className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <ArrowRight className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Get Started</span>
                       </div>
@@ -305,8 +305,8 @@ export default function Navbar() {
                     {/* Payment Methods */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <CreditCard className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <CreditCard className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Payment Methods</span>
                       </div>
@@ -325,8 +325,8 @@ export default function Navbar() {
                     {/* Settlement & Billing */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <RefreshCw className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <RefreshCw className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Settlement & Billing</span>
                       </div>
@@ -345,15 +345,15 @@ export default function Navbar() {
                     {/* Industries We Support */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <Building2 className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <Building2 className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Industries We Support</span>
                       </div>
                       <ul className="space-y-0.5 mb-3">
                         {paymentsMenu.industries.industries.map((item) => (
                           <li key={item.label}>
-                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors">
+                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors">
                               {item.label}
                             </a>
                           </li>
@@ -365,8 +365,8 @@ export default function Navbar() {
                     {/* High-Risk & Recovery */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <Shield className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <Shield className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">High-Risk & Recovery</span>
                       </div>
@@ -385,7 +385,7 @@ export default function Navbar() {
 
             {/* Platform Mega Menu */}
             <div className="relative" onMouseEnter={() => handleMouseEnter("platform")} onMouseLeave={handleMouseLeave}>
-              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "platform" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "platform" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
                 Platform
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "platform" ? "rotate-180" : ""}`} />
               </button>
@@ -401,8 +401,8 @@ export default function Navbar() {
                     {/* Payments */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <CreditCard className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <CreditCard className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Payments</span>
                       </div>
@@ -421,15 +421,15 @@ export default function Navbar() {
                     {/* Exchanges */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <TrendingUp className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <TrendingUp className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Exchanges</span>
                       </div>
                       <ul className="space-y-0.5">
                         {platformMenu.exchanges.items.map((item) => (
                           <li key={item.label}>
-                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors">
+                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors">
                               {item.label}
                             </a>
                           </li>
@@ -440,15 +440,15 @@ export default function Navbar() {
                     {/* Digital Assets */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <Hash className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <Hash className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Digital Assets</span>
                       </div>
                       <ul className="space-y-0.5">
                         {platformMenu.digitalAssets.items.map((item) => (
                           <li key={item.label}>
-                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors">
+                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors">
                               {item.label}
                             </a>
                           </li>
@@ -459,15 +459,15 @@ export default function Navbar() {
                     {/* Growth */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <Rocket className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <Rocket className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Growth</span>
                       </div>
                       <ul className="space-y-0.5">
                         {platformMenu.growth.items.map((item) => (
                           <li key={item.label}>
-                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors">
+                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors">
                               {item.label}
                             </a>
                           </li>
@@ -478,15 +478,15 @@ export default function Navbar() {
                     {/* Operations */}
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <Cog className="w-3.5 h-3.5 text-[#1652f0]" />
+                        <div className="w-7 h-7 rounded-lg bg-red-50/40 flex items-center justify-center">
+                          <Cog className="w-3.5 h-3.5 text-[#e03b2b]" />
                         </div>
                         <span className="text-[13px] font-bold text-gray-900">Operations</span>
                       </div>
                       <ul className="space-y-0.5 mb-3">
                         {platformMenu.operations.items.map((item) => (
                           <li key={item.label}>
-                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#1652f0] py-0.5 transition-colors">
+                            <a href={item.href} className="block text-[12.5px] text-gray-700 hover:text-[#e03b2b] py-0.5 transition-colors">
                               {item.label}
                             </a>
                           </li>
@@ -501,7 +501,7 @@ export default function Navbar() {
 
             {/* Custom Solutions */}
             <div className="relative" onMouseEnter={() => handleMouseEnter("custom")} onMouseLeave={handleMouseLeave}>
-              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "custom" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              <button className={`flex items-center gap-1 px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${activeDropdown === "custom" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
                 Custom Solutions
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "custom" ? "rotate-180" : ""}`} />
               </button>
@@ -516,12 +516,12 @@ export default function Navbar() {
                     <a
                       key={item.label}
                       href={item.href}
-                      className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors group"
+                      className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-red-50/40 transition-colors group"
                     >
-                      <div className="w-7 h-7 rounded-lg bg-gray-100 group-hover:bg-[#1652f0]/10 flex items-center justify-center shrink-0 transition-colors">
-                        <item.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-[#1652f0] transition-colors" />
+                      <div className="w-7 h-7 rounded-lg bg-gray-100 group-hover:bg-[#e03b2b]/10 flex items-center justify-center shrink-0 transition-colors">
+                        <item.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-[#e03b2b] transition-colors" />
                       </div>
-                      <span className="text-[13px] text-gray-700 group-hover:text-[#1652f0] transition-colors font-medium">{item.label}</span>
+                      <span className="text-[13px] text-gray-700 group-hover:text-[#e03b2b] transition-colors font-medium">{item.label}</span>
                     </a>
                   ))}
                 </div>
@@ -533,15 +533,15 @@ export default function Navbar() {
               App Store
             </a>
             <Link href="/markets"
-              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/markets" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/markets" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               Markets
             </Link>
             <Link href="/about"
-              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/about" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/about" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               About
             </Link>
             <Link href="/contact-us"
-              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/contact-us" ? "text-[#1652f0] bg-blue-50/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
+              className={`px-3 py-2 text-[13px] font-medium rounded-lg transition-colors ${location === "/contact-us" ? "text-[#e03b2b] bg-red-50/40/60" : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}`}>
               Contact
             </Link>
           </div>
@@ -553,7 +553,7 @@ export default function Navbar() {
               Log In
             </a>
             <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
-              className="px-4 py-2 text-[13px] font-semibold bg-[#1652f0] text-white rounded-lg hover:bg-[#1244d6] transition-colors shadow-sm">
+              className="px-4 py-2 text-[13px] font-semibold bg-[#e03b2b] text-white rounded-lg hover:bg-[#c73325] transition-colors shadow-sm">
               Get Started
             </a>
           </div>
@@ -561,7 +561,7 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <div className="lg:hidden flex items-center gap-2 ml-auto">
             <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
-              className="px-3 py-1.5 text-[12px] font-semibold bg-[#1652f0] text-white rounded-lg">
+              className="px-3 py-1.5 text-[12px] font-semibold bg-[#e03b2b] text-white rounded-lg">
               Get Started
             </a>
             <button onClick={() => setMobileOpen(!mobileOpen)}
@@ -612,10 +612,10 @@ export default function Navbar() {
                   <ChevronRight className={`w-4 h-4 text-gray-400 transition-transform ${mobileExpanded === section.key ? "rotate-90" : ""}`} />
                 </button>
                 {mobileExpanded === section.key && (
-                  <div className="ml-3 pl-3 border-l-2 border-blue-100 space-y-0.5 pb-2">
+                  <div className="ml-3 pl-3 border-l-2 border-red-100 space-y-0.5 pb-2">
                     {section.items.map((item) => (
                       <a key={item.label} href={item.href}
-                        className="block px-2 py-1.5 text-[12.5px] text-gray-600 hover:text-[#1652f0] rounded-lg transition-colors"
+                        className="block px-2 py-1.5 text-[12.5px] text-gray-600 hover:text-[#e03b2b] rounded-lg transition-colors"
                         onClick={() => setMobileOpen(false)}>
                         {item.label}
                       </a>
@@ -651,7 +651,7 @@ export default function Navbar() {
                 Log In
               </a>
               <a href="https://myaccount.paybito.com/signup" target="_blank" rel="noopener noreferrer"
-                className="block px-4 py-2.5 text-[13px] font-semibold text-center bg-[#1652f0] text-white rounded-xl">
+                className="block px-4 py-2.5 text-[13px] font-semibold text-center bg-[#e03b2b] text-white rounded-xl">
                 Get Started — Free
               </a>
             </div>

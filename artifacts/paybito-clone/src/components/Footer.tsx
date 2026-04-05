@@ -88,11 +88,11 @@ export default function Footer() {
           {/* Brand column */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-[8px] bg-[#1652f0] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-[8px] bg-[#e03b2b] flex items-center justify-center shrink-0">
                 <span className="text-white font-bold text-sm">P</span>
               </div>
               <span className="text-[1rem] font-semibold text-white tracking-tight">
-                PayBito<span className="text-[#1652f0]">Pro</span>
+                PayBito<span className="text-[#e03b2b]">Pro</span>
               </span>
             </Link>
             <p className="text-[12.5px] text-gray-500 leading-relaxed mb-6 max-w-[200px]">

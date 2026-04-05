@@ -485,11 +485,11 @@ export default function HomePage() {
       {/* ══════════ 7. GO BEYOND PAYMENTS ════════════════════════════ */}
       <section className="py-20 px-6 bg-[#0d1a3a] text-white">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-3 text-blue-300">— Build Your Payment Platform</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest mb-3 text-gray-300">— Build Your Payment Platform</p>
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
             Go Beyond Payments — Run Your Own Platform
           </h2>
-          <p className="text-blue-200 mb-12 max-w-2xl mx-auto text-[15px]">
+          <p className="text-gray-400 mb-12 max-w-2xl mx-auto text-[15px]">
             Start by accepting payments. Expand into a fully branded payment and financial system — under your control.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
@@ -502,9 +502,9 @@ export default function HomePage() {
               { title:"Scale as a Platform",            desc:"Grow from accepting payments to operating a full financial ecosystem." },
             ].map(f => (
               <div key={f.title} className="p-6 bg-white/[0.06] rounded-2xl border border-white/10 text-left hover:bg-white/10 transition-all">
-                <CheckCircle2 className="w-5 h-5 text-blue-300 mb-3" />
+                <CheckCircle2 className="w-5 h-5 text-gray-300 mb-3" />
                 <h3 className="font-bold text-white mb-2 text-[15px]">{f.title}</h3>
-                <p className="text-[13px] text-blue-200">{f.desc}</p>
+                <p className="text-[13px] text-gray-400">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -897,7 +897,7 @@ export default function HomePage() {
             <span style={{ color:"#ff492c" }}>G2</span>, and{" "}
             <span style={{ color:"#ff6600" }}>SourceForge</span>
           </h2>
-          <p className="text-blue-300 text-center mb-10 text-[14px]">Real reviews from real customers</p>
+          <p className="text-gray-300 text-center mb-10 text-[14px]">Real reviews from real customers</p>
           <div className="grid md:grid-cols-3 gap-5 mb-8">
             {visibleReviews.map((rev, i) => (
               <div key={i} className="bg-[#0f2040] rounded-2xl p-5 border border-white/10">
@@ -908,7 +908,7 @@ export default function HomePage() {
                   <span className="text-yellow-400 text-[12px]">★★★★★</span>
                 </div>
                 <p className="text-[13px] font-semibold text-white mb-2">{rev.title}</p>
-                <p className="text-[12px] text-blue-200 mb-4 leading-relaxed line-clamp-4">{rev.text}</p>
+                <p className="text-[12px] text-gray-400 mb-4 leading-relaxed line-clamp-4">{rev.text}</p>
                 <div className="flex justify-between items-center">
                   <span className="text-[11px] font-semibold text-gray-400">{rev.name}</span>
                   <span className="text-[11px] text-gray-500">{rev.date}</span>
