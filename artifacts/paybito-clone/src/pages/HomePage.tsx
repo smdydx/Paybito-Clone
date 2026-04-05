@@ -4,7 +4,7 @@ import {
   ArrowRight, CheckCircle2, TrendingUp, TrendingDown,
   Shield, Zap, Globe, Star, ChevronLeft, ChevronRight,
   Smartphone, BarChart2, RefreshCw, Layers, Users,
-  CreditCard, Hash, Cog, Rocket, Building2
+  CreditCard, Hash, Cog, Rocket, Building2, Terminal
 } from "lucide-react";
 
 const RED = "#e03b2b";
@@ -454,28 +454,38 @@ export default function HomePage() {
 
       {/* ══════════ 6. 4-STEP ONBOARDING ═════════════════════════════ */}
       <section className="py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <SectionLabel text="How It Works" />
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">
             From Deployment to Scale in Four Steps
           </h2>
-          <p className="text-gray-500 mb-14 max-w-xl mx-auto text-[15px]">
+          <p className="text-gray-500 mb-16 max-w-xl mx-auto text-[15px]">
             A streamlined onboarding process designed to get your infrastructure operational quickly.
           </p>
-          <div className="grid md:grid-cols-4 gap-8">
+
+          {/* Steps row with connecting line */}
+          <div className="relative flex items-start justify-between">
+            {/* Horizontal connecting line — sits at vertical center of the icon boxes */}
+            <div className="absolute top-12 left-[12.5%] right-[12.5%] h-px bg-red-200 z-0" />
+
             {[
-              { n:"1", icon:"🔗", title:"Connect Platform",   desc:"Integrate checkout or API" },
-              { n:"2", icon:"👥", title:"Onboard Merchants",  desc:"Add and manage your merchant network seamlessly" },
-              { n:"3", icon:"💳", title:"Process Payment",    desc:"Start processing transactions across multiple rails" },
-              { n:"4", icon:"📈", title:"Settle",             desc:"Settle instantly in stablecoins or receive USD payouts the same day" },
+              { n:"1", Icon: Terminal,   title:"Connect Platform",  desc:"Integrate checkout or API" },
+              { n:"2", Icon: Users,      title:"Onboard Merchants", desc:"Add and manage your merchant network seamlessly" },
+              { n:"3", Icon: CreditCard, title:"Process Payment",   desc:"Start processing transactions across multiple rails" },
+              { n:"4", Icon: TrendingUp, title:"Settle",            desc:"Settle instantly in stablecoins or receive USD payouts the same day" },
             ].map(s => (
-              <div key={s.n} className="flex flex-col items-center text-center">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 bg-gray-100">
-                  {s.icon}
+              <div key={s.n} className="relative z-10 flex flex-col items-center text-center flex-1 px-2">
+                {/* Icon card with red number badge */}
+                <div className="relative mb-5">
+                  <div className="w-24 h-24 bg-gray-50 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-center">
+                    <s.Icon className="w-9 h-9" style={{ color: RED }} strokeWidth={1.5} />
+                  </div>
+                  <div className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full flex items-center justify-center text-white text-[12px] font-bold shadow-md" style={{ backgroundColor: RED }}>
+                    {s.n}
+                  </div>
                 </div>
-                <p className="text-3xl font-black mb-2" style={{ color:RED }}>{s.n}</p>
-                <h3 className="font-bold text-gray-900 mb-2 text-[15px]">{s.title}</h3>
-                <p className="text-[13px] text-gray-500">{s.desc}</p>
+                <h3 className="font-bold text-gray-900 mb-2 text-[17px]">{s.title}</h3>
+                <p className="text-[13px] text-gray-500 leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
